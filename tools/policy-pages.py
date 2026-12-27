@@ -1,4 +1,4 @@
-"""Take the Privacy and Terms pages off the public site while they are unfinished, or put them back.
+"""Take the Privacy page off the public site while they are unfinished, or put them back.
 
     python3 tools/policy-pages.py unpublish   # move both pages to legal/drafts/ (not served), remove their links
                                               # from every footer and form, and their sitemap entries
@@ -9,10 +9,10 @@ Forms that collect personal data must not open without a published Privacy page 
 """
 import glob, json, os, re, sys
 
-PAGES = ['Privacy.dc.html', 'Terms.dc.html']
+PAGES = ['Privacy.dc.html']  # Terms.dc.html is published on its own (27 Dec 2026)
 DRAFTS = 'legal/drafts'
 STATE = f'{DRAFTS}/policy-links.json'
-FOOTER = '<a class="nl" href="Privacy.dc.html">Privacy Policy</a><a class="nl" href="Terms.dc.html">Terms of Service</a>'
+FOOTER = '<a class="nl" href="Privacy.dc.html">Privacy Policy</a>'
 SENTENCE = re.compile(r' See the <a href="Privacy\.dc\.html"[^>]*>Privacy Policy</a>\.')
 SITEMAP = [f'  <url><loc>https://anchoriq.io/{p}</loc><lastmod>2026-11-14</lastmod></url>\n' for p in PAGES]
 
