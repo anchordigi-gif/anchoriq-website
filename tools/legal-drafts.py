@@ -1,4 +1,4 @@
-"""Single source for the Privacy and Terms drafts: writes the section paragraphs into the pages (keeping the
+"""Single source for the Privacy draft (the Terms page, Terms.dc.html, is now edited directly): writes the section paragraphs into the pages (keeping the
 existing markup and styles) and the same text to legal/*.md for review. Fields in [BRACKETS] are unconfirmed."""
 import re, os, html
 
@@ -26,23 +26,6 @@ PRIVACY = {
     's7': ['You can ask us to show you, correct or delete the personal information we hold about you by writing to hello@anchordigi.com. We will reply within [RESPONSE TIME].',
            '[CONFIRM: the data protection laws that apply to us and to our visitors, and any further rights they give.]'],
     's8': ['If we change this policy, we will update this page and the effective date below.',
-           'Effective date: [EFFECTIVE DATE].'],
-}
-TERMS = {
-    'intro': None,
-    's1': ['These terms apply to the AnchorIQ website at anchoriq.io, operated by [COMPANY LEGAL NAME], trading as Anchor Digital, registered at [REGISTERED ADDRESS]. By using the website you agree to them.'],
-    's2': ['The website describes the AnchorIQ platform. Dashboard screens and figures shown on it use fictional demo data, not the data of any customer.',
-           'Features marked Planned are not available yet and may change or be withdrawn. Features marked Demo preview can be seen in a demonstration with sample data; they are not yet available to customers.'],
-    's3': ['When you book a demo or join the 7-day trial waitlist, you agree to give accurate details. We use them as described in the Privacy Policy.',
-           'Joining the waitlist does not create an account or any commitment on either side. We will contact you when the trial opens.'],
-    's4': ['Access to the AnchorIQ platform, its plans, fees and service terms will be set out in a separate written agreement with each customer. [CONFIRM: the name of the customer agreement.]',
-           'Prices on the website are planned launch packages. Your quote confirms the price and whether VAT applies.'],
-    's5': ['The AnchorIQ name, logo, website content and software belong to Anchor Digital. You may not copy or reuse them without permission.',
-           'Connections are described by category, such as CRM systems or advertising accounts. Naming a category does not mean that a particular product is supported.'],
-    's6': ['The website is provided for information. We work to keep it accurate but do not promise it is free of errors.',
-           '[CONFIRM: limitation of liability wording.]'],
-    's7': ['[CONFIRM: governing law and courts.]'],
-    's8': ['Questions about these terms: hello@anchordigi.com or +971 50 907 8947.',
            'Effective date: [EFFECTIVE DATE].'],
 }
 
@@ -79,9 +62,7 @@ def where(p):
 
 if __name__ == '__main__':
     apply(where('Privacy.dc.html'), PRIVACY)
-    apply(where('Terms.dc.html'), TERMS)
     os.makedirs('legal', exist_ok=True)
     open('legal/privacy-draft.md', 'w').write(markdown('Privacy Policy', where('Privacy.dc.html'), PRIVACY))
-    open('legal/terms-draft.md', 'w').write(markdown('Terms of Service', where('Terms.dc.html'), TERMS))
-    fields = sorted(set(re.findall(r'\[[A-Z][A-Z ]+\]|\[CONFIRM:[^\]]+\]', ' '.join(p for d in (PRIVACY, TERMS) for k, v in d.items() if k != 'intro' for p in v))))
+    fields = sorted(set(re.findall(r'\[[A-Z][A-Z ]+\]|\[CONFIRM:[^\]]+\]', ' '.join(p for d in (PRIVACY,) for k, v in d.items() if k != 'intro' for p in v))))
     print('\n'.join(fields))
