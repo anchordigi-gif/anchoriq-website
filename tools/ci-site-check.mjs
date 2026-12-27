@@ -79,7 +79,9 @@ for (const f of pages) {
   for (const m of s.matchAll(/\sdata-on-[a-z]+="([^"]*)"/g)) if (!/^\{\{[A-Za-z_$][\w$.]*\}\}$/.test(m[1])) fail(`${f}: event binding ${m[0]}`);
   for (const m of s.matchAll(/<(?:script|link|img|video|source|iframe)[^>]+(?:src|href)="(https?:\/\/(?!anchoriq\.io)[^"]+)"/g)) fail(`${f}: third-party resource ${m[1]}`);
   for (const m of s.matchAll(/googletagmanager|unpkg\.com|fonts\.googleapis|GTM-[A-Z0-9]+/g)) fail(`${f}: ${m[0]}`);
-  for (const m of s.matchAll(/Dubai|Jumeirah|Goyzer|Property ?Finder|Bayut|Dubizzle|\bMeta\b|Google (?:Ads|Analytics)|TikTok|Snapchat|LinkedIn|WhatsApp|Salesforce|HubSpot|Savills/g)) fail(`${f}: names "${m[0]}"`);
+  // The Terms name the courts the owner chose (27 Dec 2026): "Emirate of Dubai" / "courts of Dubai" there only.
+  const named = f === 'Terms.dc.html' ? s.replace(/Emirate of Dubai|courts of Dubai/g, '') : s;
+  for (const m of named.matchAll(/Dubai|Jumeirah|Goyzer|Property ?Finder|Bayut|Dubizzle|\bMeta\b|Google (?:Ads|Analytics)|TikTok|Snapchat|LinkedIn|WhatsApp|Salesforce|HubSpot|Savills/g)) fail(`${f}: names "${m[0]}"`);
 }
 
 // 6. Policy text
